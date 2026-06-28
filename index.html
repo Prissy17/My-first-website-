@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Motivational Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            line-height: 1.6;
+            font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+
+        .fact-box:hover {
+            transform: scale(1.02);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .secondary-btn {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .secondary-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .fact-counter {
+            color: #888;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .fact-box {
+                font-size: 1.1em;
+                padding: 20px;
+                min-height: 120px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="emoji">⭐</span>Motivational Facts</h1>
+        <p class="subtitle">Get inspired every day</p>
+
+        <div class="fact-box" id="factBox">
+            Click "Get Fact" to see a motivational fact!
+        </div>
+
+        <div class="button-group">
+            <button onclick="getNewFact()">🎯 Get Fact</button>
+            <button class="secondary-btn" onclick="copyFact()">📋 Copy</button>
+        </div>
+
+        <div class="fact-counter">
+            <span id="factCount">0</span> facts viewed
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "Success is not final, failure is not fatal. It is the courage to continue that counts. - Winston Churchill",
+            "The only way to do great work is to love what you do. - Steve Jobs",
+            "Don't watch the clock; do what it does. Keep going. - Sam Levenson",
+            "The future belongs to those who believe in the beauty of their dreams. - Eleanor Roosevelt",
+            "It is during our darkest moments that we must focus to see the light. - Aristotle",
+            "The only impossible journey is the one you never begin. - Tony Robbins",
+            "Success is not about being the best. It's about being better than you were yesterday.",
+            "Your limitation—it's only your imagination. Push through, and great things will happen.",
+            "Don't let yesterday take up too much of today. - Will Rogers",
+            "Everything you want is on the other side of fear. - Jack Canfield",
+            "Believe you can and you're halfway there. - Theodore Roosevelt",
+            "What we fear doing most is usually what we most need to do. - Tim Ferriss",
+            "Dream it. Believe it. Build it. - Unknown",
+            "Great things never come from comfort zones.",
+            "Success doesn't just find you. You have to go out and get it.",
+            "The harder you work for something, the greater you'll feel when you achieve it.",
+            "Dream bigger. Do bigger. - Robin Sharma",
+            "Don't stop when you're tired. Stop when you're done.",
+            "Wake up with determination. Go to bed with satisfaction.",
+            "Do something today that your future self will thank you for."
+        ];
+
+        let currentFact = "";
+        let factCount = 0;
+
+        function getNewFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            currentFact = facts[randomIndex];
+            document.getElementById('factBox').textContent = currentFact;
+            factCount++;
+            document.getElementById('factCount').textContent = factCount;
+        }
+
+        function copyFact() {
+            if (currentFact) {
+                navigator.clipboard.writeText(currentFact).then(() => {
+                    alert('Fact copied to clipboard!');
+                }).catch(err => {
+                    alert('Failed to copy fact');
+                });
+            } else {
+                alert('Please get a fact first!');
+            }
+        }
+
+        // Show a fact on page load
+        window.addEventListener('load', getNewFact);
+    </script>
+</body>
+</html>
